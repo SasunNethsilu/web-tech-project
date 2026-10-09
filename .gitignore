@@ -1,0 +1,28 @@
+# User-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Local config with DB credentials
+config/db.php
+
+# IDE files
+.vscode/
+*.code-workspace
+*~
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*
+
+# Logs and temp files
+*.log
+*.tmp
+error_log
+
+# DB dumps
+sql/*_backup.sql
+*.sqlite
