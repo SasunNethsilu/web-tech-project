@@ -1,0 +1,97 @@
+/* ---------- 5. Footer ---------- */
+.site-footer {
+  background: var(--color-footer-bg);
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 48px 0 24px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-grid h4 {
+  color: var(--color-text-main);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.footer-about {
+  margin-top: 12px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+/* Smaller, single-colour logo so the footer doesn't outweigh the header */
+.footer-logo {
+  font-size: 16px;
+}
+
+.footer-logo img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-logo .accent {
+  color: var(--color-text-main);
+}
+
+.footer-grid ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.footer-grid a:hover {
+  color: var(--color-primary);
+}
+
+.footer-list-dots li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.footer-list-dots li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(11 28 48 / 0.08);
+  font-size: 11px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .footer-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

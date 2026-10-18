@@ -1,0 +1,147 @@
+/* =====================================================================
+   Campus Marketplace - style.css
+   Shared base. Loaded on every page.
+   Also loaded everywhere: header.css, footer.css.
+   Page files (home.css, auth.css, ...) are added per page with $extra_css.
+   Contents: 1. Variables   2. Base   3. Buttons
+   ===================================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Brand */
+  --color-primary: #00685f;
+  --color-primary-hover: #005049;
+  --color-primary-light: #89f5e7;
+  --color-primary-border: #6bd8cb;
+  --color-on-primary: #ffffff;
+
+  /* Surfaces */
+  --color-bg-base: #f8f9ff;
+  --color-surface-card: #ffffff;
+  --color-surface-panel: #eff4ff;       /* search panel, banners */
+  --color-surface-container: #e5eeff;   /* badges, footer */
+  --color-footer-bg: #e5eeff;
+
+  /* Text */
+  --color-text-main: #0b1c30;
+  --color-text-secondary: #3d4947;
+  --color-text-muted: #6d7a77;
+
+  /* Borders */
+  --color-border-subtle: #dce9ff;
+  --color-border-strong: #bcc9c6;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #ba1a1a;
+  --color-danger-bg: #ffdad6;
+  --color-sold: #64748b;
+  --color-sold-bg: #f1f5f9;
+
+  /* Type and shape */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07);
+  --shadow-card-hover: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--color-bg-base);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;       /* keeps the footer at the bottom on short pages */
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  flex: 1;
+}
+
+/* Full-width pages (home) put their own .wrap inside each section */
+.page-wide {
+  width: 100%;
+  flex: 1;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-block {
+  width: 100%;
+  min-height: 42px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
