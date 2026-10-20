@@ -1,9 +1,4 @@
 <?php
-// includes/functions.php - small helpers shared by several pages
-
-// MariaDB stores created_at in local time, so PHP must read it in the same timezone.
-date_default_timezone_set('Asia/Colombo');
-
 
 function time_ago(string $datetime): string {
     $diff = time() - strtotime($datetime);

@@ -12,7 +12,6 @@ $main_class = 'page-wide';
 $q        = trim($_GET['q'] ?? '');
 $category = (int)($_GET['category'] ?? 0);
 $sort     = $_GET['sort'] ?? 'newest';
-$page     = max(1, (int)($_GET['page'] ?? 1));
 
 // Sort options in the main search
 $sort_options = [
@@ -24,20 +23,6 @@ $order = $sort_options[$sort] ?? $sort_options['newest'];
 
 $search = '%' . $q . '%';
 
-// Counting how many results we get
-$count_sql = "SELECT COUNT(*) AS total FROM listings l 
-                        WHERE l.status = 'approved' 
-                        AND l.is_sold = 0
-                        AND (l.title LIKE ? OR l.description LIKE ?)
-                        AND (? = 0 OR l.category_id = ?)";
-
-$stmt = $conn->prepare($count_sql);
-$stmt->bind_param("ssii", $search, $search, $category, $category);
-$stmt->execute();
-$count_result = $stmt->get_result();
-$row = $count_result->fetch_assoc();
-
-$total = (int)$row['total'];
 
 
 // Fetching the listings
@@ -57,6 +42,10 @@ $stmt->bind_param("ssii", $search, $search, $category, $category);
 $stmt->execute();
 $listings = $stmt->get_result();
 
+
+$total = $listings->num_rows;
+
+
 // Data for the form
 $categories = $conn->query("SELECT id, name FROM categories ORDER BY id")->fetch_all(MYSQLI_ASSOC);
 
@@ -66,8 +55,6 @@ $condition_labels = [
     'new' => 'New', 'like_new' => 'Like New', 'good' => 'Good', 'fair' => 'Fair', 'poor' => 'Poor',
 ];
 
-$from = $total ? $offset + 1 : 0;
-$to   = min($offset + $per_page, $total);
 
 require_once 'includes/header.php';
 ?>

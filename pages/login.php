@@ -2,7 +2,7 @@
 require_once '../includes/auth.php';
 require_once '../config/db.php';
 
-// Already logged in? Nothing to do here.
+
 if (isset($_SESSION['user_id'])) {
     header('Location: /');
     exit;
