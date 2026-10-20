@@ -4,7 +4,7 @@
 // MariaDB stores created_at in local time, so PHP must read it in the same timezone.
 date_default_timezone_set('Asia/Colombo');
 
-// "2 hrs ago" style text from a DB datetime string
+
 function time_ago(string $datetime): string {
     $diff = time() - strtotime($datetime);
 
@@ -15,9 +15,3 @@ function time_ago(string $datetime): string {
     return date('M j, Y', strtotime($datetime));
 }
 
-// Link to another page of results, keeping the current search/filter/sort
-function page_url(int $page): string {
-    $params = $_GET;
-    $params['page'] = $page;
-    return '/?' . http_build_query($params);
-}

@@ -13,7 +13,6 @@ $q        = trim($_GET['q'] ?? '');
 $category = (int)($_GET['category'] ?? 0);
 $sort     = $_GET['sort'] ?? 'newest';
 $page     = max(1, (int)($_GET['page'] ?? 1));
-$per_page = 8;
 
 // Sort options in the main search
 $sort_options = [
@@ -41,10 +40,6 @@ $row = $count_result->fetch_assoc();
 $total = (int)$row['total'];
 
 
-$total_pages = max(1, (int)ceil($total / $per_page));
-$page   = min($page, $total_pages);
-$offset = ($page - 1) * $per_page;
-
 // Fetching the listings
 $sql = "SELECT l.id, l.title, l.price, l.item_condition, l.image, l.created_at,
                c.name AS category_name, u.name AS seller_name
@@ -55,11 +50,10 @@ $sql = "SELECT l.id, l.title, l.price, l.item_condition, l.image, l.created_at,
         AND l.is_sold = 0
         AND (l.title LIKE ? OR l.description LIKE ?)
         AND (? = 0 OR l.category_id = ?) 
-        ORDER BY $order
-        LIMIT ? OFFSET ?";
+        ORDER BY $order";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("ssiiii", $search, $search, $category, $category, $per_page, $offset);
+$stmt->bind_param("ssii", $search, $search, $category, $category);
 $stmt->execute();
 $listings = $stmt->get_result();
 
@@ -152,53 +146,27 @@ require_once 'includes/header.php';
                 <div class="card-body">
                     <div>
                         <div class="card-meta">
-                            <span><?= htmlspecialchars($row['category_name']) ?></span>
-                            <span><?= time_ago($row['created_at']) ?></span>
+                            <span><?php echo htmlspecialchars($row['category_name']) ?></span>
+                            <span><?php echo time_ago($row['created_at']) ?></span>
                         </div>
-                        <h3 class="card-title"><?= htmlspecialchars($row['title']) ?></h3>
-                        <p class="card-price">Rs. <?= number_format($row['price']) ?></p>
+                        <h3 class="card-title"><?php echo htmlspecialchars($row['title']) ?></h3>
+                        <p class="card-price">Rs. <?php echo number_format($row['price']) ?></p>
                     </div>
 
                     <div>
                         <p class="card-seller">
                             <img src="/assets/images/person_icon.svg" width="17px">
-                            <?= htmlspecialchars($row['seller_name']) ?>
+                            <?php echo htmlspecialchars($row['seller_name']) ?>
                         </p>
-                        <a href="/pages/item.php?id=<?= (int)$row['id'] ?>" class="btn-primary btn-block">View Details</a>
+                        <a href="/pages/item.php?id=<?php echo (int)$row['id'] ?>" class="btn-primary btn-block">View Details</a>
                     </div>
                 </div>
             </article>
         <?php } ?>
     </div>
 
-    <?php if ($total_pages > 1): ?>
-        <div class="pagination">
-            <p class="pagination-text">
-                Showing <strong><?= $from ?> - <?= $to ?></strong> of <strong><?= $total ?></strong> listings
-            </p>
-            <nav class="pager" aria-label="Pagination">
-                <?php if ($page > 1): ?>
-                    <a href="<?= htmlspecialchars(page_url($page - 1)) ?>">Previous</a>
-                <?php else: ?>
-                    <span class="disabled">Previous</span>
-                <?php endif; ?>
+    <div class="bottom-line"></div>
 
-                <?php for ($p = 1; $p <= $total_pages; $p++): ?>
-                    <?php if ($p === $page): ?>
-                        <span class="current"><?= $p ?></span>
-                    <?php else: ?>
-                        <a href="<?= htmlspecialchars(page_url($p)) ?>"><?= $p ?></a>
-                    <?php endif; ?>
-                <?php endfor; ?>
-
-                <?php if ($page < $total_pages): ?>
-                    <a href="<?= htmlspecialchars(page_url($page + 1)) ?>">Next</a>
-                <?php else: ?>
-                    <span class="disabled">Next</span>
-                <?php endif; ?>
-            </nav>
-        </div>
-    <?php endif; ?>
 
     <div class="notice">
         <div>
