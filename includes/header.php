@@ -1,11 +1,4 @@
 <?php
-// includes/header.php
-// Require includes/auth.php BEFORE this file (it starts the session).
-//
-// Optional variables a page can set before including this file:
-//   $page_title : text for the browser tab, e.g. 'Browse'
-//   $active_nav : 'browse' | 'my-listings' | 'admin'  (underlines that nav link)
-//   $main_class : defaults to 'container'; the homepage uses 'page-wide' for a full-width hero
 
 $page_title = isset($page_title) ? $page_title . ' | Campus Marketplace' : 'Campus Marketplace';
 $active_nav = $active_nav ?? '';
@@ -39,7 +32,7 @@ $initial    = strtoupper(substr($_SESSION['name'] ?? 'U', 0, 1));
 
         <!-- Logo -->
         <a href="/" class="logo">
-            <img src="/assets/images/school_logo.svg" class="school-logo">
+            <img src="/assets/images/school_logo.svg" class="school-logo" width="28px">
             <span>Campus <span class="accent">Marketplace</span></span>
         </a>
 

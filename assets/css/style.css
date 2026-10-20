@@ -1,11 +1,3 @@
-/* =====================================================================
-   Campus Marketplace - style.css
-   Shared base. Loaded on every page.
-   Also loaded everywhere: header.css, footer.css.
-   Page files (home.css, auth.css, ...) are added per page with $extra_css.
-   Contents: 1. Variables   2. Base   3. Buttons
-   ===================================================================== */
-
 /* ---------- 1. Variables ---------- */
 :root {
   /* Brand */
@@ -70,7 +62,7 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;       /* keeps the footer at the bottom on short pages */
+  flex-direction: column;      
 }
 
 h1, h2, h3, h4 {
@@ -95,7 +87,6 @@ img {
   flex: 1;
 }
 
-/* Full-width pages (home) put their own .wrap inside each section */
 .page-wide {
   width: 100%;
   flex: 1;

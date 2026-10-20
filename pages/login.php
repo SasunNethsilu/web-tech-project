@@ -61,7 +61,7 @@
 
         <!-- Footer link to Registration -->
         <div class="footer-text">
-            Don't have an account? <a href="register.html">Sign Up</a>
+            Don't have an account? <a href="register.php">Sign Up</a>
         </div>
     </div>
 
