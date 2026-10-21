@@ -57,7 +57,7 @@ require_once '../includes/header.php';
     <?php } ?>
 
 
-    <form method="post" data-validate>
+    <form method="post" onsubmit="return validateLogin()">
 
         <div class="form-group">
             <label for="email">Email</label>
@@ -79,8 +79,7 @@ require_once '../includes/header.php';
                 </span>
                 <input type="password" id="password" name="password" data-label="Password"
                        placeholder="Enter your password" required>
-                <button type="button" class="input-icon-right" data-toggle-password="password"
-                        aria-label="Show or hide password">
+                <button type="button" class="input-icon-right" onclick="togglePassword('password')">
                     <img src="/assets/images/visibility.svg" width="19px">
                 </button>
             </div>

@@ -24,6 +24,8 @@ $initial    = strtoupper(substr($_SESSION['name'] ?? 'U', 0, 1));
     <?php foreach((array)($extra_css ?? []) as $css_file){ ?>
         <link rel="stylesheet" href="/assets/css/<?php echo $css_file ?>">
     <?php } ?>
+    <script src="/assets/js/validation.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
 
