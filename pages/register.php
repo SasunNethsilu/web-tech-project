@@ -16,7 +16,7 @@ $phone = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name     = trim($_POST['name'] ?? '');
     $email    = strtolower(trim($_POST['email'] ?? ''));
-    $phone    = preg_replace('/[\s\-]/', '', trim($_POST['phone'] ?? ''));   // "077 456-7890" -> "0774567890"
+    $phone    = trim($_POST['phone'] ?? ''); 
     $password = $_POST['password'] ?? '';
     $confirm  = $_POST['confirm_password'] ?? '';
 
@@ -26,10 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Your name or email is too long.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email address.';
-    } elseif (!preg_match('/^0\d{9}$/', $phone)) {
-        $error = 'Please enter a valid phone number, for example 0774567890.';
-    } elseif (strlen($password) < 8 || !preg_match('/\d/', $password)) {
-        $error = 'Your password must be at least 8 characters and include a number.';
+    } elseif (!strlen($phone) !== 10 || !is_numeric($phone) || substr($phone, 0, 2) !== '07') {
+        $error = 'Please enter a valid 10-digit phone number, for example 0774567890.';
+    } elseif (strlen($password) < 8) {
+        $error = 'Your password must be at least 8 characters.';
     } elseif ($password !== $confirm) {
         $error = 'Passwords do not match.';
     } else {
