@@ -1,6 +1,6 @@
 <?php
 
-function time_ago(string $datetime): string {
+function time_ago(string $datetime) {
     $diff = time() - strtotime($datetime);
 
     if ($diff < 60)      return 'just now';
