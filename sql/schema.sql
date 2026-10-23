@@ -34,7 +34,7 @@ CREATE TABLE listings (
     price          DECIMAL(10,2) NOT NULL,
     item_condition ENUM('new', 'like_new', 'good', 'fair', 'poor') NOT NULL DEFAULT 'good',
     image          VARCHAR(255) NULL,
-    status         ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+    status         ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'approved',
     reject_reason  VARCHAR(255) NULL,
     is_sold        TINYINT(1) NOT NULL DEFAULT 0,
     created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

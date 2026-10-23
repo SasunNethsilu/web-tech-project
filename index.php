@@ -8,12 +8,12 @@ $extra_css = 'home.css';
 $active_nav = 'browse';
 $main_class = 'page-wide';         
 
-// Reading the URL values
+
 $q        = trim($_GET['q'] ?? '');
 $category = (int)($_GET['category'] ?? 0);
 $sort     = $_GET['sort'] ?? 'newest';
 
-// Sort options in the main search
+
 $sort_options = [
     'newest'     => 'l.created_at DESC',
     'price_asc'  => 'l.price ASC',
@@ -24,8 +24,6 @@ $order = $sort_options[$sort] ?? $sort_options['newest'];
 $search = '%' . $q . '%';
 
 
-
-// Fetching the listings
 $sql = "SELECT l.id, l.title, l.price, l.item_condition, l.image, l.created_at,
                c.name AS category_name, u.name AS seller_name
         FROM listings l
@@ -46,9 +44,7 @@ $listings = $stmt->get_result();
 $total = $listings->num_rows;
 
 
-// Data for the form
 $categories = $conn->query("SELECT id, name FROM categories ORDER BY id")->fetch_all(MYSQLI_ASSOC);
-
 
 
 $condition_labels = [
