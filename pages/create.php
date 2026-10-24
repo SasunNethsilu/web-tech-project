@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
         $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-        if ($file['size'] > 2000000) {
+        if ($file['size'] > 2 * 1024 * 1024) {
             $error = 'The photo is too large (2 MB maximum).';
         } elseif (!in_array($ext, $allowed)) {
             $error = 'Only JPG, JPEG, PNG or WebP files are allowed.';
