@@ -1,4 +1,3 @@
-<?php // includes/footer.php - closes the <main> opened in header.php ?>
 </main>
 
 <footer class="site-footer">
@@ -56,6 +55,5 @@
     </div>
 </footer>
 
-<script src="/assets/js/main.js"></script>
 </body>
 </html>
