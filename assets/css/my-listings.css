@@ -1,0 +1,195 @@
+/* ---------- Page heading ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.page-sub {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.notice-success {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;                 /* scrolls sideways on phones instead of breaking the page */
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.listing-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.listing-table th {
+  padding: 12px 16px;
+  background: var(--color-surface-panel);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.listing-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+
+.listing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-panel);
+}
+
+.item-name {
+  font-weight: 600;
+}
+
+.item-name:hover {
+  color: var(--color-primary);
+}
+
+.price-cell {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-live {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-sold {
+  background: var(--color-sold-bg);
+  color: var(--color-sold);
+}
+
+.badge-pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge-rejected {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.reject-reason {
+  margin-top: 6px;
+  max-width: 220px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Row buttons ---------- */
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-small {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  background: var(--color-surface-container);
+}
+
+.btn-danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger-bg);
+}
+
+/* ---------- Empty state ---------- */
+.empty-box {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--color-surface-card);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.empty-box h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.empty-box p {
+  margin-bottom: 20px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
