@@ -23,7 +23,6 @@ Built for the **Web Technologies - CSE2032** project using **vanilla HTML, CSS, 
 **For everyone**
 - Browse all available listings as a card grid
 - Search by keyword, filter by category, sort by newest or price
-- Pagination (8 listings per page)
 - Listing page with photo, price, condition, description and seller details
 
 **For logged-in students**
@@ -210,7 +209,7 @@ includes/
   auth.php            Starts the session, require_login()
   header.php          Top navigation (changes when logged in)
   footer.php          Footer and script tag
-  functions.php       Small helpers (time_ago, page_url)
+  functions.php       Small helpers (time_ago)
   listing-form.php    Form shared by the post and edit pages
 pages/
   register.php  login.php  logout.php
@@ -221,6 +220,7 @@ pages/
 assets/
   css/                style.css, header.css, footer.css + one stylesheet per page
   js/main.js          Small form helpers
+  js/validation.js    validation functions
   images/             Placeholder image
 uploads/              Photos uploaded by users
 sql/
