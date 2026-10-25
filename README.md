@@ -2,9 +2,19 @@
 
 A website where university students can list items for sale to other students: textbooks, electronics, furniture, hostel essentials and more. There is **no online payment**. Buyers contact the seller by phone or WhatsApp, and payment and pickup are arranged in person.
 
-Built for the **[Module name / code]** web technologies project using **vanilla HTML, CSS, JavaScript and PHP** (mysqli) with a MariaDB / MySQL database. No frameworks or libraries.
+Built for the **Web Technologies - CSE2032** project using **vanilla HTML, CSS, JavaScript and PHP** (mysqli) with a MariaDB / MySQL database. No frameworks or libraries.
 
-**Team:** [Member 1], [Member 2], [Member 3], ...
+**Team:**
+1. W.Sasun Nethsilu
+2. Dineth Nethsara Jayasekara
+3. M.N.D Koralage
+4. Yohan Kavindu
+5. M.Hirusha Nirmal
+6. T.Chamuditha Hirushan
+7. T.G.N.Nethmini
+8. M.A.M.V.T. Manatunga
+9. W.A.K.A.Panchala
+10. W.M.Manujitha Pabasara Ranasinghe
 
 ---
 
