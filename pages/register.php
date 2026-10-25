@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Your name or email is too long.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email address.';
-    } elseif (!strlen($phone) !== 10 || !is_numeric($phone) || substr($phone, 0, 2) !== '07') {
+    } elseif (strlen($phone) !== 10 || !is_numeric($phone) || substr($phone, 0, 2) !== '07') {
         $error = 'Please enter a valid 10-digit phone number, for example 0774567890.';
     } elseif (strlen($password) < 8) {
         $error = 'Your password must be at least 8 characters.';
