@@ -1,12 +1,10 @@
 -- Campus Marketplace schema
 -- Import: mariadb -u campus_user -p campus_marketplace < sql/schema.sql
--- Re-running this file wipes the tables and starts fresh.
 
 DROP TABLE IF EXISTS listings;
 DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS users;
 
--- Students and admins. role is 'user' or 'admin'.
 CREATE TABLE users (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     name          VARCHAR(100) NOT NULL,
@@ -23,8 +21,6 @@ CREATE TABLE categories (
     name VARCHAR(60) NOT NULL UNIQUE
 );
 
--- New listings start as 'pending' until an admin approves them.
--- (item_condition, because CONDITION is a reserved word in SQL.)
 CREATE TABLE listings (
     id             INT AUTO_INCREMENT PRIMARY KEY,
     user_id        INT NOT NULL,
