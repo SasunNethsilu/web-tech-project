@@ -130,7 +130,7 @@ require_once '../includes/header.php';
                     <img src="/assets/images/visibility.svg" width="19px">
                 </button>
             </div>
-            <p class="hint-text">At least 8 characters, including a number.</p>
+            <p class="hint-text">At least 8 characters</p>
         </div>
 
         <!-- Confirm password -->
