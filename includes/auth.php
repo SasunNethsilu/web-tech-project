@@ -10,11 +10,3 @@ function require_login(){
         exit;
     }
 }
-
-function require_admin(){
-    require_login();
-    if(($_SESSION['role'] ?? '') !== 'admin'){
-        http_response_code(403);
-        exit('Access denied.');
-    }
-}

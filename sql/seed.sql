@@ -1,16 +1,12 @@
 -- Demo data for the Campus Marketplace
 -- Import after schema.sql:
 --   mariadb -u campus_user -p campus_marketplace < sql/seed.sql
---
+
 -- Demo accounts:
 --   admin@campus.lk    / admin123      (admin)
 --   nimal@campus.lk    / password123   (student)
 --   sanduni@campus.lk  / password123   (student)
 --   kasun@campus.lk    / password123   (student)
---
--- Category ids (from schema.sql):
---   1 Books & Notes, 2 Electronics, 3 Furniture, 4 Clothing,
---   5 Stationery, 6 Sports & Fitness, 7 Kitchen & Hostel, 8 Other
 
 
 INSERT INTO users (name, email, password_hash, phone, role) VALUES

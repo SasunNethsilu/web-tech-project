@@ -3,7 +3,6 @@
 $page_title = isset($page_title) ? $page_title . ' | Campus Marketplace' : 'Campus Marketplace';
 $active_nav = $active_nav ?? '';
 $logged_in  = isset($_SESSION['user_id']);
-$is_admin   = $logged_in && ($_SESSION['role'] ?? '') === 'admin';
 $initial    = strtoupper(substr($_SESSION['name'] ?? 'U', 0, 1));
 
 ?>
@@ -48,9 +47,6 @@ $initial    = strtoupper(substr($_SESSION['name'] ?? 'U', 0, 1));
                 <li><a href="/pages/my-listings.php" class="<?php echo $active_nav === 'my-listings' ? 'active' : '' ?>">My Listings</a></li>
             <?php } ?>
 
-            <?php if ($is_admin){ ?>
-                <li><a href="/admin/pending.php" class="<?php echo $active_nav === 'admin' ? 'active' : '' ?>">Admin Portal</a></li>
-            <?php } ?>
         </ul>
 
         <!-- Right side -->

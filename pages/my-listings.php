@@ -103,14 +103,14 @@ require_once '../includes/header.php';
 
                                 <?php if (!$row['is_sold']){ ?>
                                     <form method="post" action="/pages/mark-sold.php"
-                                          onsubmit="return confirmAction('Mark this listing as sold?')">
+                                          onsubmit="return confirm('Mark this listing as sold?')">
                                         <input type="hidden" name="id" value="<?php echo (int)$row['id'] ?>">
                                         <button type="submit" class="btn-small">Mark Sold</button>
                                     </form>
                                 <?php } ?>
 
                                 <form method="post" action="/pages/delete.php"
-                                      onsubmit="return confirmAction('Delete this listing? This cannot be undone.')">
+                                      onsubmit="return confirm('Delete this listing? This cannot be undone.')">
                                     <input type="hidden" name="id" value="<?php echo (int)$row['id'] ?>">
                                     <button type="submit" class="btn-small btn-danger">Delete</button>
                                 </form>

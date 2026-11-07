@@ -9,9 +9,9 @@ $active_nav = 'browse';
 $main_class = 'page-wide';         
 
 
-$q        = trim($_GET['q'] ?? '');
+$q = trim($_GET['q'] ?? '');
 $category = (int)($_GET['category'] ?? 0);
-$sort     = $_GET['sort'] ?? 'newest';
+$sort = $_GET['sort'] ?? 'newest';
 
 
 $sort_options = [

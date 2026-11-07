@@ -46,7 +46,7 @@
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--color-text-secondary);
-  border-bottom: 2px solid transparent;   /* the active underline */
+  border-bottom: 2px solid transparent;  
 }
 
 .nav-links a:hover {
@@ -107,7 +107,7 @@
   }
 
   .nav-links {
-    order: 3;                   /* links drop onto their own row under the logo */
+    order: 3;                  
     width: 100%;
     gap: 24px;
     overflow-x: auto;
